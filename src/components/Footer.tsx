@@ -23,7 +23,7 @@ export default function Footer() {
               <h2>
                 Andrea <span>Fallavollita</span>
               </h2>
-              <p>Junior AI Agent &amp; Automation Developer</p>
+              <p>AI Automation Consultant</p>
             </div>
           </div>
 
@@ -50,7 +50,7 @@ export default function Footer() {
 
           <div className="footer-availability">
             <span />
-            Disponibile per opportunità junior
+            Disponibile per collaborazioni e opportunità
           </div>
 
           <div className="footer-contact-grid">

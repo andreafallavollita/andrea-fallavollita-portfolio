@@ -28,7 +28,7 @@ export default function Hero() {
         <div className="af-hero-line" />
 
         <p className="af-hero-subtitle">
-          Junior AI Agent & Automation Developer
+          AI Automation Consultant
         </p>
 
         <p className="af-hero-description">

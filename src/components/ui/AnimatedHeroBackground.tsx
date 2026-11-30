@@ -81,7 +81,7 @@ const AuroraShader: React.FC = () => {
 
     let frameId = 0
     const animate = () => {
-      material.uniforms.iTime.value += 0.01
+      material.uniforms.iTime!.value += 0.01
       renderer.render(scene, camera)
       frameId = requestAnimationFrame(animate)
     }
@@ -89,7 +89,7 @@ const AuroraShader: React.FC = () => {
 
     const handleResize = () => {
       renderer.setSize(window.innerWidth, window.innerHeight)
-      material.uniforms.iResolution.value.set(window.innerWidth, window.innerHeight)
+      material.uniforms.iResolution!.value.set(window.innerWidth, window.innerHeight)
     }
     window.addEventListener('resize', handleResize)
 

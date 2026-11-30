@@ -92,7 +92,7 @@ const AnoAI: React.FC = () => {
 
     let frameId = 0;
     const animate = () => {
-      material.uniforms.iTime.value += 0.016;
+      material.uniforms.iTime!.value += 0.016;
       renderer.render(scene, camera);
       frameId = requestAnimationFrame(animate);
     };
@@ -100,7 +100,7 @@ const AnoAI: React.FC = () => {
 
     const handleResize = () => {
       renderer.setSize(window.innerWidth, window.innerHeight);
-      material.uniforms.iResolution.value.set(window.innerWidth, window.innerHeight);
+      material.uniforms.iResolution!.value.set(window.innerWidth, window.innerHeight);
     };
     window.addEventListener('resize', handleResize);
 
