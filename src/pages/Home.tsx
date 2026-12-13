@@ -82,7 +82,8 @@ const Home: React.FC = () => {
         <p style={{ color: '#cbd5e1', lineHeight: '1.7' }}>
           Sono Andrea Fallavollita e mi propongo come AI Automation Consultant.
           I miei progetti includono TIG Neuro Creative Agent, un agente ChatGPT con percorsi guidati e output strutturati;
-          Performance Control Platform, per consultare dati e KPI; e Lead Agentic Platform, una pipeline Python per aggregare, validare e generare report.
+          Performance Control Platform, per consultare dati e KPI; Lead Agentic Platform, una pipeline Python per aggregare, validare e generare report;
+          e Financial Intelligence, per normalizzare, riclassificare e analizzare bilanci aziendali con calcoli tracciabili.
           Il mio lavoro si concentra su automazioni, integrazioni API e workflow intelligenti applicati a esigenze operative concrete.
           Affianco a queste attività esperienze in digital marketing, SEO e sviluppo web.
         </p>

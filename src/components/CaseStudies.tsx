@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode, type KeyboardEvent } from 'react'
-import { BarChart3, Workflow, Check, Maximize2, X, Plus, Database, FileSpreadsheet } from 'lucide-react'
+import { BarChart3, Workflow, Calculator, Check, Maximize2, X, Plus, Database, FileSpreadsheet } from 'lucide-react'
 import './CaseStudies.css'
 
 const asset = (name: string) => `${import.meta.env.BASE_URL}images/case-studies/${name}.svg`
@@ -15,6 +15,7 @@ const studies = [
     solution: 'Una dashboard riunisce le fonti in una vista coerente: filtri temporali, indicatori sintetici e tabelle permettono di passare dalla panoramica al dettaglio delle campagne. Le esportazioni CSV ed Excel supportano la condivisione e l’analisi dei dati.',
     features: ['Integrazione dei dati da Google Ads, Meta Ads e CRM', 'Consultazione di budget, spesa, lead e CPL medio', 'Filtri per periodo e avanzamento rispetto al budget', 'Tabelle di dettaglio ed esportazioni CSV / Excel'],
     applications: 'Un approccio adattabile a team marketing, agenzie e funzioni commerciali che devono confrontare più fonti. Nuove integrazioni e KPI possono essere progettati in base ai sistemi e agli obiettivi del contesto aziendale.',
+    note: 'Dalle fonti alla visione d’insieme · Un solo punto di controllo',
     gallery: [
       { file: 'performance-overview', label: 'Panoramica delle performance', alt: 'Dashboard dimostrativa: budget 24.000 euro, spesa 14.400 euro, 480 lead e CPL 30 euro, grafico e campagne sintetiche.' },
       { file: 'performance-campaigns', label: 'Campagne e controllo del budget', alt: 'Dettaglio dimostrativo di quattro campagne con budget, spesa, lead, CPL e avanzamento.' },
@@ -31,10 +32,29 @@ const studies = [
     solution: 'Una pipeline Python organizza raccolta, mapping, normalizzazione e validazione. I dati elaborati alimentano report Excel per destinatario; regole configurabili e programmazione degli invii rendono il flusso ripetibile. La dimostrazione mantiene gli invii esterni disattivati.',
     features: ['Raccolta, mapping e normalizzazione dei dati in ingresso', 'Validazione ed elaborazione secondo regole configurate', 'Generazione di report Excel personalizzati per destinatario', 'Gestione dei destinatari e distribuzione email programmata'],
     applications: 'Lo stesso schema può essere adattato a reporting commerciale, consolidamento di dati operativi e distribuzione periodica di report ai team. Ogni adattamento richiede la definizione delle fonti, delle regole e dei destinatari.',
+    note: 'Workflow a regole configurate · Invii demo disattivati',
     gallery: [
       { file: 'lead-workflow', label: 'Il workflow operativo', alt: 'Sei passaggi della pipeline: raccolta, mapping, validazione, report Excel, destinatari e distribuzione programmata. Modalità demo, invii disattivati.' },
       { file: 'lead-report', label: 'Report Excel dimostrativo', alt: 'Anteprima sintetica di un report Excel con canali, area, lead e stato di validazione, senza dati personali.' },
       { file: 'lead-rules', label: 'Mapping e destinatari', alt: 'Configurazione dimostrativa di mapping, regole e destinatari fittizi su dominio example.com. Invii disattivati.' },
+    ],
+  },
+  {
+    id: 'finance', name: 'Financial Intelligence', category: 'Financial Automation & Data Engineering',
+    repository: 'https://github.com/andreafallavollita5-cmyk/financial-intelligence',
+    headline: 'Bilanci in formati diversi. Un’unica analisi tracciabile.', icon: Calculator,
+    description: 'Applicazione locale che importa bilanci aziendali in formati eterogenei, li normalizza in un modello unico, li riclassifica e calcola indicatori deterministici, mantenendo il collegamento di ogni valore con la cella di origine.',
+    benefits: ['Importazione multi-formato', 'Mappatura rivedibile e spiegata', 'Riclassificazione finanziaria', 'Indicatori deterministici', 'Controlli di quadratura e anomalie', 'Export Excel e PowerPoint'],
+    tags: ['Python', 'pandas', 'Streamlit', 'Plotly', 'pytest'],
+    problem: 'I bilanci arrivano in formati diversi: tabelle Excel, schemi civilistici CEE, prospetti in migliaia, bilanci di verifica, XBRL. Uniformarli a mano per confrontare aziende ed esercizi è lento, soggetto a errori e rende difficile ricostruire da dove proviene ogni numero.',
+    solution: 'Una pipeline Python riconosce il formato, normalizza numeri, scale e segni, mappa ogni voce su un piano canonico con regola e confidenza visibili e applica schemi di riclassificazione configurabili. Gli indicatori sono calcolati in modo deterministico: se manca un componente il risultato resta N/D, con il motivo.',
+    features: ['Riconoscimento di XLSX/XLS/CSV, CEE civilistico, prospetti verticali, bilanci di verifica e XBRL', 'CE a valore aggiunto, SP finanziario e SP funzionale (CIN, PFN)', 'Quadrature patrimoniali, dare = avere, dati mancanti e divisioni per zero segnalati', 'Dashboard Streamlit, confronto tra aziende, export Excel e PowerPoint, 70 test automatici'],
+    applications: 'Lo stesso approccio si adatta all’analisi di portafogli clienti, al confronto con i concorrenti e alla preparazione di report periodici. Nuovi formati e schemi si aggiungono tramite file di configurazione, senza modificare il motore di calcolo.',
+    note: 'Elaborazione 100% locale · Nessuna API esterna',
+    gallery: [
+      { file: 'finance-reclass', label: 'Riclassificazione e indicatori', alt: 'Anteprima dimostrativa: ricavi 48.200 k€, EBITDA margin 14%, PFN/EBITDA 1,80x, ROE non disponibile e stato patrimoniale funzionale di un’azienda fittizia.' },
+      { file: 'finance-import', label: 'Importazione multi-formato', alt: 'Quattro file sintetici in formati diversi riconosciuti automaticamente, con confidenza e mappatura delle voci verso il piano canonico.' },
+      { file: 'finance-checks', label: 'Controlli e tracciabilità', alt: 'Controlli di quadratura con esito, anomalie segnalate e percorso dal valore dell’indicatore alla cella di origine nel file sintetico.' },
     ],
   },
 ]
@@ -88,7 +108,7 @@ export default function CaseStudies({ children }: { children: ReactNode }) {
                   </button>
                   <figcaption>Dati sintetici a scopo dimostrativo.</figcaption>
                 </figure>
-                <p className="cs-preview-note">{study.id === 'lead' ? 'Workflow a regole configurate · Invii demo disattivati' : 'Dalle fonti alla visione d’insieme · Un solo punto di controllo'}</p>
+                <p className="cs-preview-note">{study.note}</p>
               </div>
             </div>
             <details className="cs-details">
@@ -104,7 +124,7 @@ export default function CaseStudies({ children }: { children: ReactNode }) {
                 </figure>)}</div>
                 <div className="cs-applications"><div><h4>Applicazioni in altri contesti</h4><p>{study.applications}</p></div><a className="cs-button" href="#contact">Contattami</a></div>
                 <p><a className="cs-code-link" href={study.repository} target="_blank" rel="noopener noreferrer">Repository pubblico su GitHub<span className="cs-sr-only">: {study.name} (si apre in una nuova scheda)</span></a></p>
-                <p className="cs-disclaimer">Esempio di competenze progettuali e sviluppo di soluzioni personalizzate; non costituisce un’offerta di rivendita del software.{study.id === 'lead' && ' Il nome del progetto non implica AI o capacità decisionali autonome: il flusso esegue regole predefinite.'}</p>
+                <p className="cs-disclaimer">Esempio di competenze progettuali e sviluppo di soluzioni personalizzate; non costituisce un’offerta di rivendita del software.{study.id === 'lead' && ' Il nome del progetto non implica AI o capacità decisionali autonome: il flusso esegue regole predefinite.'}{study.id === 'finance' && ' Regole e mappature verificate su dati sintetici, non validate da revisori; gli indicatori non costituiscono consulenza finanziaria.'}</p>
               </div>
             </details>
           </article>
